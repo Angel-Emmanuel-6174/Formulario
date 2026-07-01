@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Validación de Formularios</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="contenedor">
+        <header class="encabezado">
+            <h1>Registro de usuarios</h1>
+            <p>Completa el formulario. Los datos se validan antes de guardarse.</p>
+        </header>
+
+        <div class="panel-principal">
+            <section class="tarjeta formulario-seccion">
+                <h2>Nuevo registro</h2>
+                <form id="formulario-registro" novalidate>
+                    <div class="campo">
+                        <label for="nombre">Nombre completo</label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej. María García" autocomplete="name">
+                        <span class="mensaje-error" id="error-nombre"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">Correo electrónico</label>
+                        <input type="text" id="email" name="email" placeholder="Ej. maria@correo.com" autocomplete="email">
+                        <span class="mensaje-error" id="error-email"></span>
+                    </div>
+
+                    <div class="campo">
+                        <label for="comentario">Comentario o descripción</label>
+                        <textarea id="comentario" name="comentario" rows="4" placeholder="Escribe un comentario (mínimo 10 caracteres)"></textarea>
+                        <span class="mensaje-error" id="error-comentario"></span>
+                    </div>
+
+                    <fieldset class="campo">
+                        <legend>Tipo de cuenta</legend>
+                        <div class="opciones-radio">
+                            <label class="opcion-radio">
+                                <input type="radio" name="tipo-cuenta" value="personal">
+                                Personal
+                            </label>
+                            <label class="opcion-radio">
+                                <input type="radio" name="tipo-cuenta" value="empresa">
+                                Empresa
+                            </label>
+                        </div>
+                        <span class="mensaje-error" id="error-tipo-cuenta"></span>
+                    </fieldset>
+
+                    <div class="campo">
+                        <label for="pais">País de residencia</label>
+                        <select id="pais" name="pais">
+                            <option value="">Selecciona un país</option>
+                            <option value="mx">México</option>
+                            <option value="es">España</option>
+                            <option value="ar">Argentina</option>
+                            <option value="co">Colombia</option>
+                            <option value="cl">Chile</option>
+                        </select>
+                        <span class="mensaje-error" id="error-pais"></span>
+                    </div>
+
+                    <div class="campo campo-checkbox">
+                        <label class="opcion-checkbox">
+                            <input type="checkbox" id="terminos" name="terminos">
+                            Acepto los términos y condiciones del servicio
+                        </label>
+                        <span class="mensaje-error" id="error-terminos"></span>
+                    </div>
+
+                    <div class="acciones">
+                        <button type="reset" class="btn btn-secundario">Limpiar</button>
+                        <button type="submit" class="btn btn-principal">Registrar</button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="tarjeta registros-seccion">
+                <div class="registros-encabezado">
+                    <h2>Registros guardados</h2>
+                    <span class="contador" id="contador-registros">0</span>
+                </div>
+                <p class="sin-registros" id="sin-registros">Aún no hay registros. Envía el formulario para verlos aquí.</p>
+                <div class="tabla-contenedor oculto" id="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Nombre</th>
+                                <th>Correo</th>
+                                <th>Comentario</th>
+                                <th>Cuenta</th>
+                                <th>País</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-registros"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
